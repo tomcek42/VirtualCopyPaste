@@ -296,14 +296,12 @@
     reaction = tl;
 
     tl.to(mouth, { duration: .5, scaleX: .7, scaleY: -.8, y: 2, transformOrigin: 'center center', ease: 'power2.out' }, 0);
-    tl.to(mySVG, { duration: .6, y: 4, ease: 'sine.out' }, 0);
     if (!covering) {
       tl.to([eyeL, eyeR], { duration: .5, y: 3, scaleY: .8, transformOrigin: 'center center', ease: 'power2.out' }, 0);
       tl.to(eyebrow, { duration: .5, y: -3, ease: 'power2.out' }, 0);
     }
     // Hold the look, then recover slowly.
     tl.to(mouth, { duration: .5, scaleX: 1, scaleY: 1, y: 0, ease: 'power2.inOut' }, 1.8);
-    tl.to(mySVG, { duration: .5, y: 0, ease: 'power2.inOut' }, 1.8);
     if (!covering) {
       tl.to([eyeL, eyeR], { duration: .5, y: 0, scaleY: 1, ease: 'power2.inOut' }, 1.8);
       tl.to(eyebrow, { duration: .5, y: 0, ease: 'power2.inOut' }, 1.8);
@@ -322,17 +320,10 @@
     reaction = tl;
 
     tl.call(function () { tooth.style.display = 'none'; });
-    // Broad closed-mouth grin (the normal smile stretched) and rosy cheeks.
-    gsap.set([cheekL, cheekR], { attr: { fill: '#f2a0b0' } });
-    // Keep the blush clear of the stretched grin: outward and a bit up.
-    gsap.set(cheekL, { x: -7, y: -4 });
-    gsap.set(cheekR, { x: 7, y: -4 });
+    // Broad closed-mouth grin (the normal smile stretched).
     tl.to(mouth, { duration: .25, scaleX: 1.5, scaleY: 1.35, transformOrigin: 'center center', ease: 'back.out(2)' }, 0);
     // Counter the scale on the outline so the line keeps its normal thickness.
     tl.to(mouthOutline, { duration: .25, attr: { 'stroke-width': 1.75 }, ease: 'back.out(2)' }, 0);
-    tl.to([cheekL, cheekR], { duration: .25, attr: { rx: 8, ry: 5 }, opacity: .75, ease: 'power2.out' }, 0);
-    // One small hop.
-    tl.to(mySVG, { duration: .16, y: -7, ease: 'power2.out', yoyo: true, repeat: 3 }, 0);
     if (!covering) {
       // Happy squint with raised brows.
       tl.to([eyeL, eyeR], { duration: .2, scaleY: .35, transformOrigin: 'center center', ease: 'power2.out' }, 0);
@@ -342,8 +333,6 @@
     }
     tl.to(mouth, { duration: .3, scaleX: 1, scaleY: 1, ease: 'power2.in' }, 1.6);
     tl.to(mouthOutline, { duration: .3, attr: { 'stroke-width': 2.5 }, ease: 'power2.in' }, 1.6);
-    tl.to([cheekL, cheekR], { duration: .4, attr: { rx: 0, ry: 0 }, opacity: 0, ease: 'power2.in' }, 1.6);
-    tl.set([cheekL, cheekR], { attr: { fill: '#b8dced' }, x: 0, y: 0 });
   }
 
   // Cover/uncover and blowText change the face too; finish any running reaction first.
