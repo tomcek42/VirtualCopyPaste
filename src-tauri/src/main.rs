@@ -25,7 +25,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 use windows::Win32::UI::WindowsAndMessaging::{
     SetWindowsHookExW, UnhookWindowsHookEx, CallNextHookEx,
     PeekMessageW, GetMessageW, PostThreadMessageW, TranslateMessage, DispatchMessageW,
-    GetForegroundWindow, GetClassNameW, KBDLLHOOKSTRUCT, MSLLHOOKSTRUCT, WH_MOUSE_LL, WH_KEYBOARD_LL, PM_REMOVE, WM_QUIT,
+    GetForegroundWindow, GetWindowThreadProcessId, GetClassNameW, KBDLLHOOKSTRUCT, MSLLHOOKSTRUCT, WH_MOUSE_LL, WH_KEYBOARD_LL, PM_REMOVE, WM_QUIT,
 };
 
 #[cfg(windows)]
@@ -1417,6 +1417,14 @@ fn type_text_blocking(app_handle: tauri::AppHandle, text: String, delay_ms: Opti
         // while typing (user clicked away, popup from another app), stop instead of
         // typing the rest into the wrong application. In Horizon this is the client window.
         let target = unsafe { GetForegroundWindow() };
+        // Never type into VCP itself (main, settings or about window): it would land blind
+        // in the text box or nowhere. The UI shows a hint and the Yeti shakes its head.
+        let mut owner_pid = 0u32;
+        unsafe { GetWindowThreadProcessId(target, Some(&mut owner_pid)) };
+        if owner_pid == std::process::id() {
+            keylog_note(format!("target is VCP itself ({}), not typing", hwnd_desc(target)));
+            return Err("Target is VCP itself".to_string());
+        }
         // Physical Esc cancels; dropped (and unhooked) on every return path below.
         let _cancel_hook = CancelHook::install()?;
         GATE_TARGET.store(target.0 as isize, Ordering::SeqCst);
