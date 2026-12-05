@@ -288,6 +288,14 @@
     } else if (status === 'typing') {
       setStatus('Esc to cancel', 'typing');
       pasteBtn.textContent = 'Typing...';
+      if (window.yetiAnimation) {
+        // Long texts make the Yeti work hard; first 'typing' starts it, later ones resume after a pause.
+        if (strainActive) window.yetiAnimation.resumeStrain();
+        else if (strainText.length >= STRAIN_MIN_CHARS) {
+          strainActive = true;
+          window.yetiAnimation.startStrain();
+        }
+      }
     } else if (typeof status === 'string' && status.indexOf('paused:') === 0) {
       // Paused (click or focus loss): backend waits for Enter with the target in front.
       focusLost = true;
@@ -296,8 +304,16 @@
       var how = parts[1] === 'click' ? 'Enter in target' : 'Alt+Tab back to target, Enter';
       setStatus('Paused at ' + parts[2] + ' — ' + how + ' resumes, Esc cancels', 'waiting');
       pasteBtn.textContent = 'Paused...';
+      if (strainActive && window.yetiAnimation) window.yetiAnimation.pauseStrain();
     }
   });
+
+  // ── Yeti strain during long pastes ──
+  var STRAIN_MIN_CHARS = 500, strainText = '', strainActive = false;
+  function stopStrain() {
+    if (strainActive && window.yetiAnimation) window.yetiAnimation.stopStrain();
+    strainActive = false;
+  }
 
   // ── Paste ──
   async function handlePaste() {
@@ -306,11 +322,14 @@
 
     isPasting = true;
     focusLost = false;
+    strainText = text;
+    strainActive = false;
     stopAutoClear();
     pasteBtn.disabled = true;
     pasteBtn.classList.add('pasting');
     pasteBtn.textContent = 'Switching...';
 
+    var cheered = false;
     try {
       var result = await window.__TAURI__.core.invoke('type_text', {
         text: text,
@@ -321,11 +340,20 @@
         doubleClick: doubleClickEnabled,
         clearAutoIndent: clearAutoIndent
       });
+      stopStrain();
       setStatus(result, 'success');
+      cheered = true;
     } catch (err) {
       // A cancel is always red, even after a pause (focusLost would make it 'waiting').
+      stopStrain();
       var cancelled = typeof err === 'string' && err.indexOf('Cancelled') === 0;
+      if (err === 'Target is VCP itself') {
+        // Clicked into VCP as target: nothing was typed. Say so and let the Yeti shake its head.
+        err = 'VCP cannot be the target — click into another window';
+        if (window.yetiAnimation) window.yetiAnimation.shakeHead();
+      }
       setStatus(err, focusLost && !cancelled ? 'waiting' : 'error');
+      if (cancelled && window.yetiAnimation) window.yetiAnimation.startled();
     }
 
     pasteBtn.textContent = 'Paste to Target';
@@ -333,7 +361,9 @@
     pasteBtn.classList.remove('pasting');
     isPasting = false;
     hasPastedToTarget = true;
-    startOrResetAutoClear();
+    // After success the clear timer starts only once the Yeti has finished cheering.
+    if (cheered && window.yetiAnimation) window.yetiAnimation.cheer(function () { if (!isPasting) startOrResetAutoClear(); });
+    else startOrResetAutoClear();
 
     // A focus-lost hint stays longer: the user has to notice the target is half-typed.
     var keepMs = focusLost ? 15000 : 4000;

@@ -405,3 +405,21 @@ html, body {
   background: rgba(255,255,255,0.2);
   color: #fff;
 }
+/* ── Christmas season (1 Dec – 6 Jan): hat, snow ── */
+.xmas-only { display: none; }
+body.xmas .xmas-only { display: inline; }
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(58, 94, 119, 0.6);
+  pointer-events: none;
+  z-index: 30;
+  user-select: none;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(12px, 55vh) rotate(180deg); }
+  100% { transform: translate(-6px, 110vh) rotate(360deg); }
+}
