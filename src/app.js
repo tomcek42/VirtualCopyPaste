@@ -603,7 +603,9 @@
   async function onWindowFocusClipboard() {
     // Runs in both input modes: an auto-switch to multi-line must not end auto-paste.
     if (!autoPasteEnabled || isPasting) return;
-    if (hasPastedToTarget) return;
+    // After a paste only NEW clipboard content may replace the text (checked below via
+    // lastPastedClipboard). Blocking outright left multi-line mode stuck: auto-clear,
+    // which resets hasPastedToTarget, only runs in single-line mode.
     if (autoPasteMode === 'empty-only' && textInput.value.length > 0) return;
 
     try {
@@ -617,6 +619,8 @@
         applyInputMode(wanted);
         announceInputMode(wanted);
       }
+      stopAutoClear();
+      hasPastedToTarget = false;
       textInput.value = clip;
       lastPastedClipboard = clip;
       updateClearButton();
