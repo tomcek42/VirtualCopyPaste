@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.11.2 - 2026-12-06
+
+### Fixed
+
+- **Auto-paste on focus** picks up new clipboard content again after multi-line text was
+  typed. Before, the field had to be cleared by hand first.
+
+### Added
+
+- The Yeti wears a Santa hat and it snows during the Christmas season.
+- A few new Yeti animations.
+
+### Changed
+
+- VCP no longer types into its own window when it is clicked as the target.
+
 ## 2.11.1 - 2026-11-19
 
 ### Fixed
