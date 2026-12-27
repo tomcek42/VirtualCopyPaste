@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.3 - 2026-12-27
+
+### Changed
+
+- Updated Tauri to 2.12.5 and its plugins, plus security updates of several dependencies
+  (`cookie`, `serde_with`, `tar`). No functional changes.
+
 ## 2.11.2 - 2026-12-06
 
 ### Fixed
