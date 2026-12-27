@@ -126,3 +126,18 @@ The updater plugin is built without its `zip` feature, so update artifacts must 
   listed in `.gitignore`). Never touch `.gsd/gsd.db` with `sqlite3` — use the GSD tools.
 - The repository uses CRLF in the working tree. `git diff` showing a whole file changed
   usually means only line endings differ.
+
+## Knowledge graph (graphify)
+
+`graphify-out/` holds a tracked graph of code and `.gsd` docs. For architecture or
+cross-module questions read `graphify-out/GRAPH_REPORT.md` first, then `graphify query` /
+`path` / `explain`, and read the source before acting on a finding. Edges between concepts
+are often INFERRED or AMBIGUOUS — hints, not proof.
+
+- Any run that re-extracts the minified `src/gsap.min.js` (full rebuild, possibly
+  `--update`) brings back its 110 nodes; filter them out again (they form ~10 noise
+  communities).
+- `graphify-out/manual-edges.json` holds hand-added edges. `--update` keeps them (their
+  `source_file` is that file), but a full rebuild (`extract --force`) drops them: re-insert.
+- `.gsd/phases/07-macos-port/07-VALIDATION.md` is stale (claims macOS CI artifacts); this
+  file's Windows-only rule wins.

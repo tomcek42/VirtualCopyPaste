@@ -1,0 +1,3 @@
+[
+  {"source": "src_app_onwindowfocusclipboard", "target": "auto_paste_on_focus", "relation": "implements", "_origin": "manual", "confidence": "INFERRED", "confidence_score": 0.95, "source_file": "graphify-out/manual-edges.json", "source_location": null, "weight": 1.0}
+]

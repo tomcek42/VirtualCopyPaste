@@ -121,3 +121,9 @@ tmp/
 .agents/
 .claude/
 skills-lock.json
+
+# graphify: keep the graph and its inputs, drop regenerable output
+graphify-out/graph.html
+graphify-out/cache/
+graphify-out/20??-??-??/
+graphify-out/.graphify_*
