@@ -1,0 +1,4 @@
+# Minifizierte Fremdbibliothek: erzeugt ~110 Rauschknoten
+src/gsap.min.js
+# Icons: kein Informationsgewinn für den Graphen
+src-tauri/icons/

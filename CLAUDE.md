@@ -134,10 +134,7 @@ cross-module questions read `graphify-out/GRAPH_REPORT.md` first, then `graphify
 `path` / `explain`, and read the source before acting on a finding. Edges between concepts
 are often INFERRED or AMBIGUOUS — hints, not proof.
 
-- Any run that re-extracts the minified `src/gsap.min.js` (full rebuild, possibly
-  `--update`) brings back its 110 nodes; filter them out again (they form ~10 noise
-  communities).
-- `graphify-out/manual-edges.json` holds hand-added edges. `--update` keeps them (their
-  `source_file` is that file), but a full rebuild (`extract --force`) drops them: re-insert.
+- `.graphifyignore` excludes `src/gsap.min.js` (110 noise nodes) and `src-tauri/icons/`; keep it, or a rebuild brings the noise back.
+- `graphify-out/manual-edges.json` holds hand-added edges. The CLI `graphify update .` drops them (measured 27.12.2026, 846 -> 845 edges), as does a full rebuild. Re-insert them into `graph.json` afterwards, then run `graphify cluster-only .`. For the same reason no git hooks are installed: every commit would rebuild the graph and lose the edge.
 - `.gsd/phases/07-macos-port/07-VALIDATION.md` is stale (claims macOS CI artifacts); this
   file's Windows-only rule wins.

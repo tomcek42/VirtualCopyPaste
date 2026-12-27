@@ -89,12 +89,6 @@
     "ast_hash": "d0930acd9baa78d8a2baaf021f8bd0d8",
     "semantic_hash": "d0930acd9baa78d8a2baaf021f8bd0d8"
   },
-  "src/gsap.min.js": {
-    "mtime": 1774776276.1279,
-    "seen": 1798400856.608947,
-    "ast_hash": "b729ff7f59f3391835501f2900ecd857",
-    "semantic_hash": "b729ff7f59f3391835501f2900ecd857"
-  },
   "src/settings.css": {
     "mtime": 1794406133.9419532,
     "seen": 1798400856.6089478,
@@ -114,10 +108,10 @@
     "semantic_hash": "4cfc6b28620c777797a0a14a104f6171"
   },
   ".gsd/CODEBASE.md": {
-    "mtime": 1796366909.9751601,
-    "seen": 1798400856.60895,
-    "ast_hash": "4dcc1ed36b93ceda69a6d1ba2ee7eeb5",
-    "semantic_hash": "4dcc1ed36b93ceda69a6d1ba2ee7eeb5"
+    "mtime": 1798403195.3662171,
+    "seen": 1798403210.6304793,
+    "ast_hash": "6935aac4bf47f9a7c5b65eb931dc13e5",
+    "semantic_hash": ""
   },
   ".gsd/DECISIONS.md": {
     "mtime": 1783064020.8340611,
@@ -528,10 +522,10 @@
     "semantic_hash": "5c5757f070ba970b9b94aae2299c4b3f"
   },
   "CLAUDE.md": {
-    "mtime": 1796592435.3737729,
-    "seen": 1798400856.609003,
-    "ast_hash": "2188cc55b3fe442d65314fc6cff838e7",
-    "semantic_hash": "2188cc55b3fe442d65314fc6cff838e7"
+    "mtime": 1798403099.517449,
+    "seen": 1798403210.6306467,
+    "ast_hash": "c24d539495d23e572f9c349d738e0d80",
+    "semantic_hash": ""
   },
   "README.md": {
     "mtime": 1791262593.4514332,
@@ -682,5 +676,35 @@
     "seen": 1798402220.1758687,
     "ast_hash": "ad47f704b4c3b821f1c8121c836e8aeb",
     "semantic_hash": "ad47f704b4c3b821f1c8121c836e8aeb"
+  },
+  "src/app-icon.png": {
+    "mtime": 1775683730.6215317,
+    "seen": 1798403210.6306617,
+    "ast_hash": "26c86fcdf1be99139e7feb07ae511386",
+    "semantic_hash": ""
+  },
+  "src/eye-off.svg": {
+    "mtime": 1774846195.0925379,
+    "seen": 1798403210.6306636,
+    "ast_hash": "ec457d98e1b8d796d296938a3e701ce9",
+    "semantic_hash": ""
+  },
+  "src/eye.svg": {
+    "mtime": 1774846194.905162,
+    "seen": 1798403210.6306653,
+    "ast_hash": "81294edb6e971c17f387da8660a95076",
+    "semantic_hash": ""
+  },
+  "src/gear.svg": {
+    "mtime": 1774881156.5821712,
+    "seen": 1798403210.630667,
+    "ast_hash": "ddc8d2d1fbb5d0ed0c810855c590fd0c",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796592435.5010738,
+    "seen": 1798403210.6306686,
+    "ast_hash": "521840c87bc1a20dd3bccb5c261a2b2e",
+    "semantic_hash": ""
   }
 }
